@@ -1,0 +1,23 @@
+services:
+  db:
+    image: mysql:8.4
+    container_name: glowfall-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpassword}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-glowfall_encyclopedia}
+      MYSQL_USER: ${MYSQL_USER:-glowfall_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-glowfall_password}
+    ports:
+      - "3308:3306"
+    volumes:
+      - glowfall_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+volumes:
+  glowfall_mysql_data:
