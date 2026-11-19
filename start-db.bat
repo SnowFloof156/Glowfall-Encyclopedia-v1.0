@@ -19,5 +19,5 @@ if errorlevel 1 exit /b %errorlevel%
 
 echo.
 echo MySQL container started. Database: glowfall_encyclopedia
-echo Connect on localhost:3306.
+echo Connect on localhost:3308.
 endlocal

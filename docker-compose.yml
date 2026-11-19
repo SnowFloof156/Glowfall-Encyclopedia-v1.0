@@ -9,7 +9,7 @@ services:
       MYSQL_USER: ${MYSQL_USER:-glowfall_user}
       MYSQL_PASSWORD: ${MYSQL_PASSWORD:-glowfall_password}
     ports:
-      - "3308:3306"
+      - "${MYSQL_PORT:-3308}:3306"
     volumes:
       - glowfall_mysql_data:/var/lib/mysql
     healthcheck:

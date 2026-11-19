@@ -19,4 +19,4 @@ fi
 docker compose up -d db
 echo
 echo "MySQL container started. Database: ${MYSQL_DATABASE:-glowfall_encyclopedia}"
-echo "Connect on localhost:${MYSQL_PORT:-3306}."
+echo "Connect on localhost:${MYSQL_PORT:-3308}."

@@ -21,7 +21,7 @@ The first run creates `.env` from `.env.example` if it does not already exist. E
 ## Defaults for local development
 
 - Host: `localhost`
-- Port: `3306`
+- Port: `3308`
 - Database: `glowfall_encyclopedia`
 - Username: `glowfall_user`
 - Password: `glowfall_password`

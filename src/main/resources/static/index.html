@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glowfall - Player's Encyclopedia</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="brand">
+        <span class="brand-mark">G</span>
+        <div>
+            <h1>GLOWFALL</h1>
+            <p>PLAYER'S ENCYCLOPEDIA</p>
+        </div>
+    </div>
+    <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-button active" data-section="characters">Characters</button>
+        <button class="nav-button" data-section="weapons">Weapons</button>
+        <button class="nav-button" data-section="items">Items</button>
+        <button class="nav-button" data-section="enemies">Enemies</button>
+    </nav>
+</header>
+
+<main class="page-content">
+    <section class="welcome">
+        <p class="eyebrow">THE WORLD OF GLOWFALL</p>
+        <h2 id="section-title">Characters</h2>
+        <p id="section-description">Browse the characters and learn more about them.</p>
+    </section>
+
+    <section id="characters-section" class="content-section">
+        <div class="section-heading">
+            <h3>Character List</h3>
+            <button id="refresh-button" class="small-button">Refresh</button>
+        </div>
+        <p id="status-message" class="status-message" role="status">Loading characters...</p>
+        <div id="character-list" class="character-list"></div>
+    </section>
+
+    <section id="placeholder-section" class="content-section hidden">
+        <div class="placeholder-panel">
+            <h3 id="placeholder-title">Coming Soon</h3>
+            <p>This section is ready for you to build. Its database table has already been created.</p>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">Glowfall: Player's Encyclopedia</footer>
+<script src="/app.js"></script>
+</body>
+</html>
