@@ -4,13 +4,13 @@ A small Spring Boot + MySQL web application to use as the starting point for the
 
 ## What is included
 
-- A simple homepage with Characters, Weapons, Items, and Enemies navigation.
+- A simple homepage with Characters, Weapons, Items, and Armors navigation.
 - A Characters page with a placeholder API endpoint at `GET /api/characters`. It returns an empty list until you add your own table and SQL query.
 - MySQL connection configuration with an empty `schema.sql` file ready for your own table definitions. Automatic SQL initialization is disabled so the app does not expect tables to exist yet.
 - Plain HTML, CSS, and JavaScript in `src/main/resources/static` so the frontend is easy to edit.
 - Empty states and a refresh button when no character records exist or the database cannot be reached.
 
-The Weapons, Items, and Enemies pages are placeholders for later development. Administrator login and editing are not included yet.
+The Weapons, Items, and Armors pages are placeholders for later development. Administrator login and editing are not included yet.
 
 ## Requirements
 

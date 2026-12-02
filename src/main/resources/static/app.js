@@ -11,7 +11,7 @@ const sectionDescriptions = {
     characters: 'Browse the characters and learn more about them.',
     weapons: 'Browse weapons and their stats.',
     items: 'Browse useful items and their effects.',
-    enemies: 'Browse enemies, stats, strengths, and weaknesses.'
+    armors: 'Browse armors and their capabilities.'
 };
 
 navButtons.forEach((button) => {
