@@ -61,6 +61,7 @@ async function loadRecords() {
             try {
                 const error = await response.json();
                 if (error.detail) detail = error.detail;
+                else if (error.message) detail = error.message;
             } catch (_) { /* Keep the HTTP status message. */ }
             throw new Error(detail);
         }

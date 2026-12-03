@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
  * Add SQL query after creating the characters table.
  */
 @RestController
-@RequestMapping("/api/characters")
+@RequestMapping("/api/Characters")
 public class CharacterController {
 
     @GetMapping

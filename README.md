@@ -5,7 +5,7 @@ A small Spring Boot + MySQL web application for browsing the Glowfall encycloped
 ## What is included
 
 - Four working sections: Characters, Weapons, Items, and Armors.
-- Database-backed API endpoints: `GET /api/characters`, `/api/weapons`, `/api/items`, and `/api/armors`.
+- Database-backed API endpoints: `GET /api/Characters`, `/api/weapons`, `/api/items`, and `/api/armors`.
 - Each endpoint reads every column from its matching MySQL table. The website automatically displays the record name and all other non-empty fields, so the JavaScript does not need to be rewritten when table columns change.
 - Optional record images using an `image_path` or `image_url` column. Store paths relative to the website, for example `images/heroes/Axel.png` or `images/weapons/Bluebolt.png`.
 - Existing image assets are served from `src/main/resources/static/images`.
@@ -20,7 +20,7 @@ The application connects to the database configured in `src/main/resources/appli
 - `Items`
 - `Armors`
 
-Each table should have an `id` column because records are ordered by ID. The website reads the remaining columns dynamically. For best display results, use `full_name` or `name` for the record title. An optional `image_path` or `image_url` column can contain a path such as `images/armors/BronzeShield.png`.
+The website reads each table dynamically and does not require a particular primary-key column name. For best display results, use `full_name` or `name` for the record title. An optional `image_path` or `image_url` column can contain a path such as `images/armors/BronzeShield.png`.
 
 The project does not automatically create or alter these tables. Connect it to your existing database and make sure the four tables exist before loading the sections. `schema.sql` is intentionally not used to overwrite an existing database schema.
 
@@ -35,6 +35,12 @@ docker compose up -d db
 ```
 
 If your tables are already in another MySQL server, update the connection settings in `src/main/resources/application.properties` instead of starting the included database. Docker Compose reads `.env`, but Spring Boot does not automatically load that file. When launching from IntelliJ, either edit the datasource values in `application.properties` or add `MYSQL_PORT`, `MYSQL_DATABASE`, `MYSQL_USER`, and `MYSQL_PASSWORD` to the Run Configuration environment variables. Do not use the example credentials outside local development.
+
+## Important: apply the character display fix
+
+The old starter project included a placeholder `CharacterController` that returned an empty list (`[]`). The updated project removes that placeholder and uses `EncyclopediaController` to read the actual MySQL `Characters` table. **Replace the old project folder with this complete project** rather than copying only the website files. Keep your existing MySQL port and credentials in `application.properties`; this update does not require changing ports.
+
+After opening the replacement folder in IntelliJ, stop any previously running Spring Boot process, reload the Maven project, then run `DemoApplication` again. This avoids continuing to use the old placeholder controller from an already-running application.
 
 ## Run the web application
 
