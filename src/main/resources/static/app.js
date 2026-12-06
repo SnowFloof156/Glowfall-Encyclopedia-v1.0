@@ -6,6 +6,136 @@ const sectionDescription = document.getElementById('section-description');
 const listTitle = document.getElementById('list-title');
 const refreshButton = document.getElementById('refresh-button');
 
+
+// Image files included with the project. These names are used to match database
+// records to the correct local image without requiring image URLs in MySQL.
+const imageFiles = {
+    "heroes": [
+        "Axel.png",
+        "Azura.png",
+        "Chrome.png",
+        "Cyber.png",
+        "Dimitri.png",
+        "Elliot.png",
+        "Jade.png",
+        "Luna.png",
+        "Rylee.png",
+        "Stormy.png"
+    ],
+    "weapons": [
+        "Bluebolt.png",
+        "BronzeBlade.png",
+        "Cobra.png",
+        "CrushClaws.png",
+        "DesertViper.png",
+        "DuelDaggers.png",
+        "GoldenDagger.png",
+        "NailBat.png",
+        "PsychicArrow.png",
+        "RainScepter.png",
+        "RuneHammer.png",
+        "RustedDagger.png",
+        "SG552.png",
+        "SpellPentacle.png",
+        "Starfang.png",
+        "SteamHatchet.png",
+        "Stormsword1.png",
+        "Stormsword2.png",
+        "Stormsword3.png",
+        "WalkerSpear.png"
+    ],
+    "items": [
+        "Apple.png",
+        "BBQBaconBurger.png",
+        "BBQCorn.png",
+        "Bacon.png",
+        "BaconWrappedPepper.png",
+        "Baguette.png",
+        "Burrito.png",
+        "ChurroStick.png",
+        "ControlManual.png",
+        "EmptyBottle.png",
+        "FancyCream.png",
+        "FriedNoodles.png",
+        "FriedShrimp.png",
+        "FrostySandwich.png",
+        "FunCake.png",
+        "HealingPotion.png",
+        "HeavenKey.png",
+        "HolyWater.png",
+        "HotDog.png",
+        "IceCream.png",
+        "LoadedSandwich.png",
+        "Pizza.png",
+        "Popcorn.png",
+        "RecoverySpray.png",
+        "SP-Ultra.png",
+        "Salami.png",
+        "SandwichWrap.png",
+        "Spaghetti.png",
+        "Steak.png",
+        "StrangeUSB.png",
+        "SuperSalad.png",
+        "SushiRoll.png",
+        "SwirlyCream.png",
+        "TacoSoup.png"
+    ],
+    "armors": [
+        "CactusShield.png",
+        "AncientPendant.png",
+        "BasicUndershirt.png",
+        "BloodstonePendant.png",
+        "BodyHarness.png",
+        "BronzeShield.png",
+        "CalyxeanCrest.png",
+        "CloverEarclip.png",
+        "CombatBoots.png",
+        "DetectiveCloak.png",
+        "DevilHood.png",
+        "DragonEyeNecklace.png",
+        "EnduranceBrooch.png",
+        "FancyCorset.png",
+        "FancyJacket.png",
+        "FlatCap.png",
+        "Glowflower.png",
+        "GoldenEarclip.png",
+        "GothicEarclip.png",
+        "HazardHelmet.png",
+        "HistoricHelmet.png",
+        "IronShield.png",
+        "JesterOutfit.png",
+        "LeatherChestplate.png",
+        "MagicHat.png",
+        "MithrilShield.png",
+        "MonsterHood.png",
+        "MythicCloak.png",
+        "OreRing.png",
+        "PilotGoggles.png",
+        "PlatinumClock.png",
+        "QuartzEarclip.png",
+        "Queen'sDress.png",
+        "RaverOutfit.png",
+        "RedRibbon.png",
+        "RefinedShield.png",
+        "RougeCloak.png",
+        "SingleStripeBeanie.png",
+        "SpellRobe.png",
+        "SprintShoes.png",
+        "SteampunkNecklace.png",
+        "StripedScarf.png",
+        "StripedSweater.png",
+        "TalonRing.png",
+        "Tearstone.png",
+        "Tracksuit.png",
+        "TripJacket.png",
+        "ValkyrieArmor.png",
+        "VintageArmor.png",
+        "WarCuffs.png",
+        "WingEars.png",
+        "Wristwatch.png"
+    ]
+};
+
 const sections = {
     characters: {
         title: 'Characters',
@@ -85,19 +215,31 @@ function createRecordCard(record) {
     card.className = 'character-card';
 
     const entries = Object.entries(record).filter(([, value]) => value !== null && value !== undefined && value !== '');
-    const titleEntry = entries.find(([key]) => ['full_name', 'name', 'title'].includes(key.toLowerCase()));
+    const titleEntry = entries.find(([key]) => ['full_name', 'fullname', 'name', 'title', 'character_name', 'charactername', 'weapon_name', 'weaponname', 'item_name', 'itemname', 'armor_name', 'armorname'].includes(key.toLowerCase()));
     const title = document.createElement('h4');
     title.textContent = titleEntry ? String(titleEntry[1]) : `Record #${record.id ?? ''}`;
     card.appendChild(title);
 
-    const imageEntry = entries.find(([key]) => ['image_path', 'image_url', 'imageurl'].includes(key.toLowerCase()));
-    if (imageEntry) {
+    const imageEntry = entries.find(([key]) => ['image_path', 'image_url', 'imageurl', 'imagepath', 'image', 'photo', 'portrait'].includes(key.toLowerCase()));
+    const matchedImage = imageEntry ? normalizeImagePath(String(imageEntry[1])) : findRecordImage(title.textContent, currentSection);
+
+    if (matchedImage) {
         const image = document.createElement('img');
         image.className = 'record-image';
-        image.src = normalizeImagePath(String(imageEntry[1]));
-        image.alt = title.textContent;
+        image.src = matchedImage;
+        image.alt = `${title.textContent} image`;
         image.loading = 'lazy';
-        image.addEventListener('error', () => image.remove());
+        image.addEventListener('error', () => {
+            // If a stored image path is stale, try the matching bundled image instead.
+            if (imageEntry) {
+                const fallback = findRecordImage(title.textContent, currentSection);
+                if (fallback && image.src !== new URL(fallback, window.location.href).href) {
+                    image.src = fallback;
+                    return;
+                }
+            }
+            image.remove();
+        }, { once: true });
         card.appendChild(image);
     }
 
@@ -119,10 +261,73 @@ function createRecordCard(record) {
     return card;
 }
 
+function normalizeImageName(value) {
+    return String(value ?? '')
+        .toLowerCase()
+        .replace(/\.[^.]+$/, '')
+        .replace(/[^a-z0-9]/g, '');
+}
+
+function findRecordImage(recordName, section) {
+    const category = section === 'characters' ? 'heroes' : section;
+    const candidates = imageFiles[category] || [];
+    const recordKey = normalizeImageName(recordName);
+    if (!recordKey) return null;
+
+    // Explicit database-name aliases for the three Stormsword variants.
+    // These names intentionally do not resemble the image filenames, so
+    // resolve them directly rather than relying on fuzzy filename matching.
+    const weaponImageAliases = {
+        "stormsword": "Stormsword1.png",
+        "stormswordfrozen": "Stormsword2.png",
+        "stormswordecho": "Stormsword3.png"
+    };
+    if (category === 'weapons' && weaponImageAliases[recordKey]) {
+        const aliasedFile = weaponImageAliases[recordKey];
+        return candidates.includes(aliasedFile)
+            ? `/images/${category}/${encodeURIComponent(aliasedFile)}`
+            : null;
+    }
+
+    // Prefer an exact filename match.
+    let match = candidates.find(file => normalizeImageName(file) === recordKey);
+
+    // Database labels may use Roman numerals while image files use digits:
+    // Stormsword I, II, III -> Stormsword1.png, Stormsword2.png, Stormsword3.png.
+    if (!match) {
+        const numericRecordKey = recordKey
+            .replace(/iii$/, '3')
+            .replace(/ii$/, '2')
+            .replace(/i$/, '1');
+        match = candidates.find(file => normalizeImageName(file) === numericRecordKey);
+    }
+
+    // Character records commonly include a surname, while the portrait is
+    // named after the character's first name (e.g. "Chrome Silver" -> Chrome.png).
+    if (!match && section === 'characters') {
+        match = candidates
+            .slice()
+            .sort((a, b) => normalizeImageName(b).length - normalizeImageName(a).length)
+            .find(file => recordKey.startsWith(normalizeImageName(file)));
+    }
+
+    // Support database labels such as "Bronze Blade" for BronzeBlade.png.
+    if (!match) {
+        match = candidates.find(file => {
+            const fileKey = normalizeImageName(file);
+            return fileKey.length >= 4 && recordKey.includes(fileKey);
+        });
+    }
+
+    return match ? `/images/${category}/${encodeURIComponent(match)}` : null;
+}
+
 function normalizeImagePath(path) {
-    // Accept either a site-relative path or a path stored as images/... in MySQL.
-    if (/^https?:\/\//i.test(path) || path.startsWith('/')) return path;
-    return `/${path.replace(/^\.\//, '')}`;
+    // Accept absolute URLs and site-relative paths stored in MySQL.
+    const value = path.trim().replace(/\\/g, '/');
+    if (/^https?:\/\//i.test(value)) return value;
+    if (value.startsWith('/')) return value;
+    return `/${value.replace(/^\.\//, '')}`;
 }
 
 function formatLabel(value) {
