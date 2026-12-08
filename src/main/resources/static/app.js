@@ -133,6 +133,24 @@ const imageFiles = {
         "WarCuffs.png",
         "WingEars.png",
         "Wristwatch.png"
+    ],
+    "element_icons": [
+        "Air.png",
+        "Dark.png",
+        "Demonic.png",
+        "Dragon.png",
+        "Earth.png",
+        "Electric.png",
+        "Fire.png",
+        "Galactic.png",
+        "Ice.png",
+        "Iron.png",
+        "Life.png",
+        "Light.png",
+        "Plant.png",
+        "Poison.png",
+        "Spirit.png",
+        "Water.png"
     ]
 };
 
